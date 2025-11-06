@@ -1,35 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+﻿import { Link, Routes, Route, NavLink } from 'react-router-dom'
+import Home from './pages/Home.jsx'
+import Projects from './pages/Projects.jsx'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div style={{ fontFamily: 'Inter, system-ui, Arial', padding: 16 }}>
+      <header style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 24 }}>
+        <h1 style={{ margin: 0, fontSize: 24 }}>MockingJay vF1</h1>
+        <nav style={{ display: 'flex', gap: 12 }}>
+          <NavLink to='/' style={({isActive}) => ({ textDecoration: isActive ? 'underline' : 'none' })}>Home</NavLink>
+          <NavLink to='/projects' style={({isActive}) => ({ textDecoration: isActive ? 'underline' : 'none' })}>Projects</NavLink>
+        </nav>
+      </header>
+
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/projects' element={<Projects />} />
+      </Routes>
+
+      <footer style={{ marginTop: 32, opacity: 0.6 }}>
+        <small>Build seed for MJ → Flock 1.1</small>
+      </footer>
+    </div>
   )
 }
-
-export default App
